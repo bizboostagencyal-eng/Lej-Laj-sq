@@ -1,11 +1,62 @@
 let allProducts = [];
 let currentFilter = 'all';
+let currentRatingProductId = null;
+const translations = {};
 
 // Load products on page load
 document.addEventListener('DOMContentLoaded', () => {
+  loadTranslations();
   loadProducts();
   setupFilterButtons();
+  setupBackgroundMedia();
 });
+
+// Setup background video/image
+function setupBackgroundMedia() {
+  const video = document.getElementById('bgVideo');
+  const bgImage = document.getElementById('bgImage');
+  
+  if (window.innerWidth <= 768) {
+    // Mobile: use image fallback
+    video.style.display = 'none';
+    bgImage.style.backgroundImage = 'url(/images/fallback-mobile.jpg)';
+  } else {
+    // Desktop: try video, fallback to image
+    bgImage.style.backgroundImage = 'url(/images/fallback-desktop.jpg)';
+    video.onerror = () => {
+      video.style.display = 'none';
+    };
+  }
+}
+
+// Load translations
+function loadTranslations() {
+  fetch('/translations.json')
+    .then(response => response.json())
+    .then(data => {
+      Object.assign(translations, data);
+      applyTranslations('sq');
+    })
+    .catch(error => console.error('Error loading translations:', error));
+}
+
+// Apply translations
+function applyTranslations(lang) {
+  const elements = document.querySelectorAll('[data-i18n]');
+  elements.forEach(el => {
+    const key = el.getAttribute('data-i18n');
+    if (translations[key] && translations[key][lang]) {
+      el.textContent = translations[key][lang];
+    }
+  });
+  localStorage.setItem('language', lang);
+}
+
+// Change language
+function changeLanguage(lang) {
+  applyTranslations(lang);
+  document.documentElement.lang = lang;
+}
 
 // Load all products from API
 function loadProducts() {
@@ -66,9 +117,11 @@ function createProductCard(product) {
 
   const imageHtml = product.image_path
     ? `<img src="${product.image_path}" alt="${product.name}">`
-    : `<span style="color: #ccc; font-size: 3rem;">📷</span>`;
+    : `<span style="color: #ccc; font-size: 3rem;">📸</span>`;
 
   const categoryText = product.category ? formatCategory(product.category) : '';
+  const rating = getProductRating(product.id);
+  const ratingStars = rating.count > 0 ? generateStars(rating.average) : '';
 
   card.innerHTML = `
     <div class="product-image">
@@ -79,19 +132,109 @@ function createProductCard(product) {
       ${categoryText ? `<p class="product-category">${categoryText}</p>` : ''}
       ${product.description ? `<p class="product-description">${product.description}</p>` : ''}
       <p class="product-price">${product.price} <span>Lek</span></p>
+      
+      ${ratingStars ? `<div class="product-rating">
+        <span class="stars">${ratingStars}</span>
+        <span class="rating-count">(${rating.count})</span>
+      </div>` : ''}
+      
+      <button class="rate-btn" onclick="openRatingModal(${product.id})" data-i18n="rating_button">Vlerëso</button>
     </div>
   `;
 
   return card;
 }
 
+// Generate stars display
+function generateStars(rating) {
+  let stars = '';
+  for (let i = 1; i <= 5; i++) {
+    stars += i <= rating ? '⭐' : '☆';
+  }
+  return stars;
+}
+
+// Get product rating
+function getProductRating(productId) {
+  const ratings = JSON.parse(localStorage.getItem('ratings') || '{}');
+  if (ratings[productId]) {
+    const productRatings = ratings[productId];
+    const average = productRatings.reduce((sum, r) => sum + r.rating, 0) / productRatings.length;
+    return { average: Math.round(average), count: productRatings.length };
+  }
+  return { average: 0, count: 0 };
+}
+
+// Open rating modal
+function openRatingModal(productId) {
+  currentRatingProductId = productId;
+  const modal = document.getElementById('ratingModal');
+  modal.classList.add('active');
+}
+
+// Close rating modal
+function closeRatingModal() {
+  const modal = document.getElementById('ratingModal');
+  modal.classList.remove('active');
+  document.getElementById('reviewText').value = '';
+  document.querySelectorAll('.star').forEach(s => s.classList.remove('active'));
+}
+
+// Set rating
+function setRating(rating) {
+  const stars = document.querySelectorAll('.star');
+  stars.forEach((star, index) => {
+    if (index < rating) {
+      star.classList.add('active');
+    } else {
+      star.classList.remove('active');
+    }
+  });
+}
+
+// Submit rating
+function submitRating() {
+  const stars = document.querySelectorAll('.star.active');
+  const rating = stars.length;
+  const review = document.getElementById('reviewText').value;
+
+  if (rating === 0) {
+    alert('Zgjedh një vlerësim!');
+    return;
+  }
+
+  const ratings = JSON.parse(localStorage.getItem('ratings') || '{}');
+  if (!ratings[currentRatingProductId]) {
+    ratings[currentRatingProductId] = [];
+  }
+
+  ratings[currentRatingProductId].push({
+    rating: rating,
+    review: review,
+    date: new Date().toISOString()
+  });
+
+  localStorage.setItem('ratings', JSON.stringify(ratings));
+  closeRatingModal();
+  loadProducts(); // Refresh display
+  alert('Faleminderit për vlerësimin tuaj!');
+}
+
 // Format category name
 function formatCategory(category) {
   const categories = {
-    'cake': 'Torta',
-    'pastry': 'Paste',
-    'bread': 'Bukë',
-    'other': 'Të tjera'
+    'coffee': 'Kafeterija',
+    'dessert': 'Ëmbëlsira',
+    'sandwich': 'Sanduiça',
+    'cake': 'Torta'
   };
   return categories[category] || category;
 }
+
+// Close modal when clicking outside
+window.addEventListener('click', (event) => {
+  const modal = document.getElementById('ratingModal');
+  if (event.target === modal) {
+    closeRatingModal();
+  }
+});

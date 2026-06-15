@@ -3,40 +3,61 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Lej&Laj - Pasticeri</title>
+  <meta name="theme-color" content="#8b6f47">
+  <meta name="description" content="Lej & Laj - Kafeterija Premium në Tiranë. Kafe, Freskuese, Ëmbëlsira, Sanduiça dhe Torta të freskëta çdo ditë.">
+  <title>Lej & Laj - Kafeterija Premium</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" type="image/png" href="favicon.png">
 </head>
 <body>
   <div class="container">
     <!-- Header -->
     <header class="header">
+      <video autoplay muted loop class="background-video" id="bgVideo">
+        <source src="/videos/background.mp4" type="video/mp4">
+      </video>
+      <div class="background-image" id="bgImage"></div>
+      
       <div class="header-content">
+        <img src="/images/logo.png" alt="Lej & Laj Logo" class="logo-header">
         <h1>Lej & Laj</h1>
-        <p class="tagline">Pasticeri e Imtë</p>
+        <p class="tagline" data-i18n="tagline">Kafeterija e Imtë</p>
       </div>
     </header>
 
     <!-- Navigation -->
     <nav class="navbar">
-      <ul>
-        <li><a href="#">Fillesa</a></li>
-        <li><a href="#menu">Meny</a></li>
-        <li><a href="/admin" class="admin-link">Panel Administrativ</a></li>
-      </ul>
+      <div class="nav-container">
+        <ul class="nav-menu">
+          <li><a href="#" data-i18n="nav_home">Fillesa</a></li>
+          <li><a href="#menu" data-i18n="nav_menu">Menu</a></li>
+          <li><a href="#about" data-i18n="nav_about">Rreth Nesh</a></li>
+          <li><a href="/admin" class="admin-link" data-i18n="nav_admin">Panel Admin</a></li>
+          <li class="language-selector">
+            <select id="languageSelect" onchange="changeLanguage(this.value)">
+              <option value="sq">🇦🇱 Shqip</option>
+              <option value="en">🇬🇧 English</option>
+              <option value="it">🇮🇹 Italiano</option>
+            </select>
+          </li>
+        </ul>
+      </div>
     </nav>
 
     <!-- Main Content -->
     <main class="main-content">
+      <!-- Menu Section -->
       <section id="menu" class="menu-section">
-        <h2>Produktet Tona</h2>
+        <h2 data-i18n="menu_title">Produktet Tona</h2>
         
         <!-- Category Filter -->
         <div class="filter-section">
-          <button class="filter-btn active" data-filter="all">Të Gjitha</button>
-          <button class="filter-btn" data-filter="cake">Torta</button>
-          <button class="filter-btn" data-filter="pastry">Paste</button>
-          <button class="filter-btn" data-filter="bread">Bukë</button>
-          <button class="filter-btn" data-filter="other">Të tjera</button>
+          <button class="filter-btn active" data-filter="all" data-i18n="filter_all">Të Gjitha</button>
+          <button class="filter-btn" data-filter="coffee" data-i18n="filter_coffee">Kafeterija</button>
+          <button class="filter-btn" data-filter="dessert" data-i18n="filter_dessert">Ëmbëlsira</button>
+          <button class="filter-btn" data-filter="sandwich" data-i18n="filter_sandwich">Sanduiça</button>
+          <button class="filter-btn" data-filter="cake" data-i18n="filter_cake">Torta</button>
         </div>
 
         <!-- Products Grid -->
@@ -44,14 +65,74 @@
           <!-- Products will be loaded here -->
         </div>
       </section>
+
+      <!-- About Section -->
+      <section id="about" class="about-section">
+        <div class="about-container">
+          <h2 data-i18n="about_title">Rreth Nesh</h2>
+          <p data-i18n="about_description">Lej & Laj është kafeterija më e mirë në Tiranë, ku kombinojmë kalitetin me freskinë. Çdo produkt përgatitet me dashuri dhe përkushtim.</p>
+          
+          <div class="contact-info">
+            <div class="contact-item">
+              <span class="icon">📍</span>
+              <div>
+                <h4 data-i18n="contact_address">Adresa</h4>
+                <p>Rruga Filip Jano, Tiranë, Albania</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <span class="icon">📞</span>
+              <div>
+                <h4 data-i18n="contact_phone">Telefoni</h4>
+                <p><a href="tel:0693777730">0693777730</a></p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <span class="icon">🕐</span>
+              <div>
+                <h4 data-i18n="contact_hours">Orët e Hapjes</h4>
+                <p data-i18n="hours_time">6:30 AM – 10:30 PM (E hënë - E diel)</p>
+              </div>
+            </div>
+            
+            <div class="contact-item">
+              <span class="icon">📱</span>
+              <div>
+                <h4 data-i18n="contact_social">Social Media</h4>
+                <p><a href="https://instagram.com/lej_laj" target="_blank">@lej_laj</a></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <!-- Footer -->
     <footer class="footer">
-      <p>&copy; 2026 Lej & Laj - Pasticeri. Të gjitha të drejtat e rezervuara.</p>
+      <p>&copy; 2026 Lej & Laj - <span data-i18n="footer_rights">Kafeterija Premium</span>. <span data-i18n="footer_copyright">Të gjitha të drejtat e rezervuara.</span></p>
     </footer>
   </div>
 
+  <!-- Rating Modal -->
+  <div id="ratingModal" class="modal">
+    <div class="modal-content">
+      <span class="close" onclick="closeRatingModal()">&times;</span>
+      <h2 data-i18n="rating_title">Vlereso Produktin</h2>
+      <div class="rating-stars" id="ratingStars">
+        <span class="star" onclick="setRating(1)">⭐</span>
+        <span class="star" onclick="setRating(2)">⭐</span>
+        <span class="star" onclick="setRating(3)">⭐</span>
+        <span class="star" onclick="setRating(4)">⭐</span>
+        <span class="star" onclick="setRating(5)">⭐</span>
+      </div>
+      <textarea id="reviewText" placeholder="Shkruaj mendimin tënd..."></textarea>
+      <button class="btn btn-primary" onclick="submitRating()" data-i18n="rating_submit">Dërgo</button>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
   <script src="menu.js"></script>
 </body>
 </html>

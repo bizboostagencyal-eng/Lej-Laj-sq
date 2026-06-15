@@ -15,11 +15,16 @@ app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({ extended: true }));
 app.use(express.static('public'));
 app.use('/uploads', express.static('uploads'));
+app.use('/images', express.static('images'));
+app.use('/videos', express.static('videos'));
 
-// Create uploads directory if it doesn't exist
-if (!fs.existsSync('uploads')) {
-  fs.mkdirSync('uploads');
-}
+// Create necessary directories
+const directories = ['uploads', 'images', 'videos'];
+directories.forEach(dir => {
+  if (!fs.existsSync(dir)) {
+    fs.mkdirSync(dir);
+  }
+});
 
 // Configure multer for image uploads
 const storage = multer.diskStorage({
@@ -125,7 +130,6 @@ app.put('/api/products/:id', upload.single('image'), (req, res) => {
     return res.status(400).json({ error: 'Name and price are required' });
   }
 
-  // First get the current product to check for old image
   db.get('SELECT * FROM products WHERE id = ?', [id], (err, product) => {
     if (err || !product) {
       return res.status(404).json({ error: 'Product not found' });
@@ -133,7 +137,6 @@ app.put('/api/products/:id', upload.single('image'), (req, res) => {
 
     const imagePath = req.file ? `/uploads/${req.file.filename}` : product.image_path;
 
-    // Delete old image if new one is uploaded
     if (req.file && product.image_path) {
       const oldImagePath = path.join(__dirname, 'public', product.image_path);
       if (fs.existsSync(oldImagePath)) {
@@ -171,7 +174,6 @@ app.delete('/api/products/:id', (req, res) => {
       return res.status(404).json({ error: 'Product not found' });
     }
 
-    // Delete image file
     if (product.image_path) {
       const imagePath = path.join(__dirname, 'public', product.image_path);
       if (fs.existsSync(imagePath)) {
@@ -201,7 +203,7 @@ app.get('/', (req, res) => {
 
 // Start server
 app.listen(PORT, () => {
-  console.log(`Server running on http://localhost:${PORT}`);
-  console.log(`Admin panel: http://localhost:${PORT}/admin`);
-  console.log(`Menu: http://localhost:${PORT}`);
+  console.log(`✅ Server running on http://localhost:${PORT}`);
+  console.log(`🔧 Admin panel: http://localhost:${PORT}/admin`);
+  console.log(`🌐 Menu: http://localhost:${PORT}`);
 });

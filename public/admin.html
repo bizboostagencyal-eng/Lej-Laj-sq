@@ -11,20 +11,47 @@
     <!-- Sidebar -->
     <aside class="sidebar">
       <div class="sidebar-header">
+        <img src="/images/logo.png" alt="Logo" class="logo-sidebar">
         <h2>Lej & Laj</h2>
         <p>Panel Admin</p>
       </div>
       <nav class="sidebar-nav">
         <a href="/" class="nav-item">← Kthehu në Menynë</a>
-        <a href="#" class="nav-item active" onclick="showSection('products')">Produktet</a>
-        <a href="#" class="nav-item" onclick="showSection('add-product')">Shto Produkt</a>
+        <a href="#" class="nav-item active" onclick="showSection('dashboard')">📊 Dashboard</a>
+        <a href="#" class="nav-item" onclick="showSection('products')">📦 Produktet</a>
+        <a href="#" class="nav-item" onclick="showSection('add-product')">➕ Shto Produkt</a>
       </nav>
     </aside>
 
     <!-- Main Content -->
     <main class="admin-main">
+      <!-- Dashboard Section -->
+      <section id="dashboard" class="section active">
+        <div class="section-header">
+          <h2>Dashboard</h2>
+        </div>
+        
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-number" id="totalProducts">0</div>
+            <div class="stat-label">Produktet</div>
+            <div class="stat-icon">📦</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalRatings">0</div>
+            <div class="stat-label">Vlerësime</div>
+            <div class="stat-icon">⭐</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-number" id="totalCategories">4</div>
+            <div class="stat-label">Kategori</div>
+            <div class="stat-icon">📂</div>
+          </div>
+        </div>
+      </section>
+
       <!-- Products List Section -->
-      <section id="products" class="section active">
+      <section id="products" class="section">
         <div class="section-header">
           <h2>Produktet</h2>
           <button class="btn btn-primary" onclick="showSection('add-product')">+ Shto Produkt të Ri</button>
@@ -64,22 +91,22 @@
         <form id="productForm" class="product-form">
           <div class="form-group">
             <label for="productName">Emri i Produktit *</label>
-            <input type="text" id="productName" required placeholder="p.sh. Torta Çokollate">
+            <input type="text" id="productName" required placeholder="p.sh. Kafe Espresso">
           </div>
 
           <div class="form-group">
             <label for="productPrice">Çmimi (Lek) *</label>
-            <input type="number" id="productPrice" required step="0.01" placeholder="500">
+            <input type="number" id="productPrice" required step="0.01" placeholder="300">
           </div>
 
           <div class="form-group">
-            <label for="productCategory">Kategoria</label>
-            <select id="productCategory">
+            <label for="productCategory">Kategoria *</label>
+            <select id="productCategory" required>
               <option value="">-- Zgjedh Kategorinë --</option>
+              <option value="coffee">Kafeterija</option>
+              <option value="dessert">Ëmbëlsira</option>
+              <option value="sandwich">Sanduiça</option>
               <option value="cake">Torta</option>
-              <option value="pastry">Paste</option>
-              <option value="bread">Bukë</option>
-              <option value="other">Të tjera</option>
             </select>
           </div>
 

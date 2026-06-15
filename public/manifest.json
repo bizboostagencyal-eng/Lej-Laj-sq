@@ -1,0 +1,23 @@
+{
+  "name": "Lej & Laj - Kafeterija Premium",
+  "short_name": "Lej & Laj",
+  "description": "Kafeterija Premium në Tiranë - Kafe, Freskuese, Ëmbëlsira, Sanduiça dhe Torta",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#8b6f47",
+  "icons": [
+    {
+      "src": "/images/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/images/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
