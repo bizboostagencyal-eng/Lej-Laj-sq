@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lej&Laj - Pasticeri</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <h1>Lej & Laj</h1>
+        <p class="tagline">Pasticeri e Imtë</p>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+      <ul>
+        <li><a href="#">Fillesa</a></li>
+        <li><a href="#menu">Meny</a></li>
+        <li><a href="/admin" class="admin-link">Panel Administrativ</a></li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <section id="menu" class="menu-section">
+        <h2>Produktet Tona</h2>
+        
+        <!-- Category Filter -->
+        <div class="filter-section">
+          <button class="filter-btn active" data-filter="all">Të Gjitha</button>
+          <button class="filter-btn" data-filter="cake">Torta</button>
+          <button class="filter-btn" data-filter="pastry">Paste</button>
+          <button class="filter-btn" data-filter="bread">Bukë</button>
+          <button class="filter-btn" data-filter="other">Të tjera</button>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="products-grid" id="productsGrid">
+          <!-- Products will be loaded here -->
+        </div>
+      </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <p>&copy; 2026 Lej & Laj - Pasticeri. Të gjitha të drejtat e rezervuara.</p>
+    </footer>
+  </div>
+
+  <script src="menu.js"></script>
+</body>
+</html>
